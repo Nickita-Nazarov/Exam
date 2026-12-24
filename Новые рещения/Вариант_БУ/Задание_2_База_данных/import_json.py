@@ -1,5 +1,5 @@
 # coding: utf-8
-"""Импорт справочника заказчиков из Заказчики.json в таблицу counterparties."""
+"""Импорт справочника заказчиков из Заказчики.json в таблицу dict_partner."""
 import json
 import os
 import sqlite3
@@ -17,14 +17,14 @@ def import_customers(db_path=DB, json_path=JSON_PATH):
     con = sqlite3.connect(db_path)
     con.execute("PRAGMA foreign_keys = ON")
     sql = '''
-        INSERT INTO counterparties (external_id, name, inn, address, phone, type)
+        INSERT INTO dict_partner (source_key, title, tax_number, addr, tel, partner_kind)
         VALUES (?, ?, ?, ?, ?, ?)
-        ON CONFLICT(external_id) DO UPDATE SET
-            name = excluded.name,
-            inn = excluded.inn,
-            address = excluded.address,
-            phone = excluded.phone,
-            type = excluded.type
+        ON CONFLICT(source_key) DO UPDATE SET
+            title = excluded.title,
+            tax_number = excluded.tax_number,
+            addr = excluded.addr,
+            tel = excluded.tel,
+            partner_kind = excluded.partner_kind
     '''
     for row in data:
         con.execute(sql, (
@@ -36,7 +36,7 @@ def import_customers(db_path=DB, json_path=JSON_PATH):
             row.get("type", "Покупатель"),
         ))
     con.commit()
-    count = con.execute('SELECT COUNT(*) FROM counterparties WHERE external_id LIKE "000%"').fetchone()[0]
+    count = con.execute('SELECT COUNT(*) FROM dict_partner WHERE source_key LIKE "000%"').fetchone()[0]
     con.close()
     print("Импортировано записей из JSON:", count)
     return count

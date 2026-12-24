@@ -1,2 +1,2 @@
-﻿order_number;order_date;customer;product;product_qty;materials_per_unit;operations_per_unit;materials_total;operations_total;production_cost;order_amount;margin
+﻿doc_no;doc_date;customer_title;product_title;order_qty;mat_cost_unit;op_cost_unit;mat_cost_total;op_cost_total;mfg_cost;order_sum;gross_margin
 1;2026-04-22;ИП Томилин Александр Сергеевич;"Стол кухонный ""Самобранка""";2.0;4987.14;2200.0;9974.28;4400.0;14374.28;26828.0;12453.72

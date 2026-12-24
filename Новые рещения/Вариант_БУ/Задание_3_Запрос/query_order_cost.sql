@@ -1,44 +1,43 @@
 --──────────────────────────────────────────────────────────────────────
 -- КИМ 09.02.07-5-2027, вариант БУ, задание 3
--- Расчёт полной стоимости заказа покупателя с учётом:
---   - количества продукции в заказе;
---   - стоимости материалов по нормам расхода (спецификация);
---   - стоимости технологических операций по нормам времени.
--- СУБД: SQLite 3. Цены — из файла «Цены.xlsx», нормы — из «Спецификация.xlsx».
+-- Итоговая калькуляция заказа покупателя:
+--   * MATERIALS: qty из spec_product * unit_price из reg_price;
+--   * OPERATIONS: time_norm из spec_product * unit_price из reg_price;
+--   * сумма по одному изделию умножается на количество позиции заказа.
 --──────────────────────────────────────────────────────────────────────
-with material_cost as (
-    select ps.product_id,
-           sum(ps.quantity * p.price) as materials_cost
-    from product_specifications ps
-    join prices p on p.item_id = ps.component_id
-    where ps.line_type = 'material'
-    group by ps.product_id
+with cte_materials as (
+    select sp.product_ref,
+           sum(sp.qty * pr.unit_price) as cost_one
+    from spec_product sp
+    join reg_price pr on pr.nomenclature_ref = sp.component_ref
+    where sp.spec_kind = 'material'
+    group by sp.product_ref
 ),
-operation_cost as (
-    select ps.product_id,
-           sum(ps.norm_time * p.price) as operations_cost
-    from product_specifications ps
-    join prices p on p.item_id = ps.component_id
-    where ps.line_type = 'operation'
-    group by ps.product_id
+cte_operations as (
+    select sp.product_ref,
+           sum(sp.time_norm * pr.unit_price) as cost_one
+    from spec_product sp
+    join reg_price pr on pr.nomenclature_ref = sp.component_ref
+    where sp.spec_kind = 'operation'
+    group by sp.product_ref
 )
 select
-    co.number                                   as order_number,
-    co.order_date                               as order_date,
-    customer.name                               as customer,
-    product.name                                as product,
-    coi.quantity                                as product_qty,
-    round(coalesce(mc.materials_cost, 0), 2)    as materials_per_unit,
-    round(coalesce(oc.operations_cost, 0), 2)   as operations_per_unit,
-    round(coi.quantity * coalesce(mc.materials_cost, 0), 2)   as materials_total,
-    round(coi.quantity * coalesce(oc.operations_cost, 0), 2)  as operations_total,
-    round(coi.quantity * (coalesce(mc.materials_cost, 0) + coalesce(oc.operations_cost, 0)), 2) as production_cost,
-    round(coi.amount, 2)                        as order_amount,
-    round(coi.amount - coi.quantity * (coalesce(mc.materials_cost, 0) + coalesce(oc.operations_cost, 0)), 2) as margin
-from customer_orders co
-join customer_order_items coi on coi.order_id = co.id
-join items product on product.id = coi.item_id
-join counterparties customer on customer.id = co.customer_id
-left join material_cost mc on mc.product_id = product.id
-left join operation_cost oc on oc.product_id = product.id
-order by co.order_date, co.number;
+    ord.doc_no                                                        as doc_no,
+    ord.doc_date                                                      as doc_date,
+    ptn.title                                                         as customer_title,
+    nom.title                                                         as product_title,
+    lin.qty                                                           as order_qty,
+    round(coalesce(mt.cost_one, 0), 2)                                as mat_cost_unit,
+    round(coalesce(op.cost_one, 0), 2)                                as op_cost_unit,
+    round(lin.qty * coalesce(mt.cost_one, 0), 2)                      as mat_cost_total,
+    round(lin.qty * coalesce(op.cost_one, 0), 2)                      as op_cost_total,
+    round(lin.qty * (coalesce(mt.cost_one, 0) + coalesce(op.cost_one, 0)), 2) as mfg_cost,
+    round(lin.line_sum, 2)                                            as order_sum,
+    round(lin.line_sum - lin.qty * (coalesce(mt.cost_one, 0) + coalesce(op.cost_one, 0)), 2) as gross_margin
+from doc_customer_order ord
+join doc_customer_order_line lin on lin.order_ref = ord.row_id
+join dict_nomenclature nom on nom.row_id = lin.nomenclature_ref
+join dict_partner ptn on ptn.row_id = ord.customer_ref
+left join cte_materials mt on mt.product_ref = nom.row_id
+left join cte_operations op on op.product_ref = nom.row_id
+order by ord.doc_date, ord.doc_no;

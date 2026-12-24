@@ -23,13 +23,13 @@ import_customers()
 
 con = sqlite3.connect(DB)
 print('\nПроверка наполнения:')
-for t in ["units", "items", "counterparties", "prices", "product_specifications",
-          "customer_orders", "customer_order_items", "production_orders",
-          "production_order_materials", "production_order_operations"]:
+for t in ["dict_measure", "dict_nomenclature", "dict_partner", "reg_price", "spec_product",
+          "doc_customer_order", "doc_customer_order_line", "doc_manufacture_order",
+          "doc_manufacture_material", "doc_manufacture_operation"]:
     n = con.execute("SELECT COUNT(*) FROM %s" % t).fetchone()[0]
     print("  %-28s %d" % (t, n))
 print('\nЗаказчики:')
-for row in con.execute("SELECT external_id, name, type FROM counterparties ORDER BY id"):
+for row in con.execute("SELECT source_key, title, partner_kind FROM dict_partner ORDER BY row_id"):
     print("  ", row)
 con.close()
 print('\nБД создана:', DB)

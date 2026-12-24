@@ -35,16 +35,16 @@ python build_db.py
 
 | Таблица | Записей |
 | :--- | ---: |
-| `units` | 3 |
-| `items` | 9 |
-| `counterparties` | 8 (6 из JSON + исполнитель и заказчик из заказа покупателя) |
-| `prices` | 8 |
-| `product_specifications` | 8 |
-| `customer_orders` | 1 |
-| `customer_order_items` | 1 |
-| `production_orders` | 1 |
-| `production_order_materials` | 5 |
-| `production_order_operations` | 3 |
+| `dict_measure` | 3 |
+| `dict_nomenclature` | 9 |
+| `dict_partner` | 8 (6 из JSON + исполнитель и заказчик из заказа покупателя) |
+| `reg_price` | 8 |
+| `spec_product` | 8 |
+| `doc_customer_order` | 1 |
+| `doc_customer_order_line` | 1 |
+| `doc_manufacture_order` | 1 |
+| `doc_manufacture_material` | 5 |
+| `doc_manufacture_operation` | 3 |
 
 ---
 
@@ -53,23 +53,23 @@ python build_db.py
 
 `Заказчики.json` содержит 6 записей с полями `id`, `name`, `inn`, `addres`,
 `phone`, `type`. Скрипт `import_json.py` переносит их в таблицу
-`counterparties`:
+`dict_partner`:
 
-- `id` → `external_id`;
-- `name` → `name`;
-- `inn` → `inn`;
-- `addres` → `address`;
-- `phone` → `phone`;
-- `type` → `type`.
+- `id` → `source_key`;
+- `name` → `title`;
+- `inn` → `tax_number`;
+- `addres` → `addr`;
+- `phone` → `tel`;
+- `type` → `partner_kind`.
 
-Повторный запуск не создаёт дублей: используется `ON CONFLICT(external_id)`.
+Повторный запуск не создаёт дублей: используется `ON CONFLICT(source_key)`.
 
 ---
 
 Ограничения целостности
 -----------------------
 
-- Первичные ключи `id` во всех таблицах.
+- Первичные ключи `row_id` во всех таблицах.
 - Внешние ключи с `REFERENCES` (включая каскадное удаление позиций заказа).
 - `NOT NULL`, `UNIQUE`, `CHECK` для типов, ролей, количеств, цен и статусов.
 - `PRAGMA foreign_keys = ON` включается при сборке.

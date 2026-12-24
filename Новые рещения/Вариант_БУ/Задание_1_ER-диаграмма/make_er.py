@@ -1,65 +1,67 @@
 # -*- coding: utf-8 -*-
-"""Генерация ER-диаграммы (3НФ): SVG/HTML в авторском оформлении."""
+"""Построение схемы данных (3НФ) в формате SVG/HTML."""
 import os
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, 'ER-диаграмма.html')
 
+TITLE = 'Схема данных ИС заказов и производства (3НФ)'
+SUBTITLE = 'КИМ 09.02.07-5-2027 · вариант БУ · задание 1 · ПК — первичный ключ, ВК — внешний ключ, 1→N — связь «один ко многим»'
+LEGEND = ('Условные обозначения', 'ПК — первичный ключ', 'ВК — внешний ключ',
+          'Пунктирные линии — ссылки на справочник мер.')
+
 W, H = 1660, 1160
 DY = 0
 
 entities = {
-    'units': dict(title='units — единицы измерения', x=30, y=30, w=300, fields=[
-        ('id', 'INTEGER', 'PK'), ('name', 'TEXT', '')]),
-    'items': dict(title='items — номенклатура', x=30, y=180, w=330, fields=[
-        ('id', 'INTEGER', 'PK'), ('code', 'TEXT', ''), ('name', 'TEXT', ''),
-        ('item_type', 'TEXT', ''), ('unit_id', 'INTEGER', 'FK'), ('production_code', 'TEXT', '')]),
-    'prices': dict(title='prices — цены', x=30, y=500, w=300, fields=[
-        ('id', 'INTEGER', 'PK'), ('item_id', 'INTEGER', 'FK'), ('price', 'REAL', ''),
-        ('currency', 'TEXT', ''), ('valid_from', 'TEXT', '')]),
-    'spec': dict(title='product_specifications — спецификация', x=410, y=30, w=370, fields=[
-        ('id', 'INTEGER', 'PK'), ('product_id', 'INTEGER', 'FK'), ('line_type', 'TEXT', ''),
-        ('component_id', 'INTEGER', 'FK'), ('quantity', 'REAL', ''), ('unit_id', 'INTEGER', 'FK'),
-        ('norm_time', 'REAL', '')]),
-    'counterparties': dict(title='counterparties — контрагенты', x=410, y=360, w=350, fields=[
-        ('id', 'INTEGER', 'PK'), ('external_id', 'TEXT', ''), ('name', 'TEXT', ''),
-        ('inn', 'TEXT', ''), ('address', 'TEXT', ''), ('phone', 'TEXT', ''), ('type', 'TEXT', '')]),
-    'customer_orders': dict(title='customer_orders — заказы покупателей', x=410, y=690, w=350, fields=[
-        ('id', 'INTEGER', 'PK'), ('number', 'TEXT', ''), ('order_date', 'TEXT', ''),
-        ('executor_id', 'INTEGER', 'FK'), ('customer_id', 'INTEGER', 'FK'), ('total_amount', 'REAL', '')]),
-    'production_orders': dict(title='production_orders — заказы на производство', x=830, y=30, w=360, fields=[
-        ('id', 'INTEGER', 'PK'), ('number', 'TEXT', ''), ('launch_date', 'TEXT', ''),
-        ('division', 'TEXT', ''), ('product_id', 'INTEGER', 'FK'), ('quantity', 'REAL', ''),
-        ('unit_id', 'INTEGER', 'FK')]),
-    'production_order_materials': dict(title='production_order_materials — потребность в материалах', x=830, y=340, w=360, fields=[
-        ('id', 'INTEGER', 'PK'), ('production_order_id', 'INTEGER', 'FK'), ('item_id', 'INTEGER', 'FK'),
-        ('quantity', 'REAL', ''), ('unit_id', 'INTEGER', 'FK')]),
-    'production_order_operations': dict(title='production_order_operations — операции', x=830, y=600, w=360, fields=[
-        ('id', 'INTEGER', 'PK'), ('production_order_id', 'INTEGER', 'FK'), ('operation_id', 'INTEGER', 'FK'),
-        ('quantity', 'REAL', ''), ('unit_id', 'INTEGER', 'FK')]),
-    'customer_order_items': dict(title='customer_order_items — позиции заказа', x=1260, y=690, w=350, fields=[
-        ('id', 'INTEGER', 'PK'), ('order_id', 'INTEGER', 'FK'), ('item_id', 'INTEGER', 'FK'),
-        ('quantity', 'REAL', ''), ('price', 'REAL', ''), ('discount', 'REAL', ''), ('amount', 'REAL', '')]),
+    'dict_measure': dict(title='dict_measure — справочник мер', x=40, y=140, w=390, tone='warm', fields=[
+        ('row_id', 'INT', 'ПК'), ('title', 'STR', '')
+    ]),
+    'dict_nomenclature': dict(title='dict_nomenclature — справочник позиций', x=40, y=290, w=390, tone='warm', fields=[
+        ('row_id', 'INT', 'ПК'), ('sku', 'STR', ''), ('title', 'STR', ''),
+        ('kind', 'STR', ''), ('measure_ref', 'INT', 'ВК'), ('mfg_code', 'STR', '')
+    ]),
+    'reg_price': dict(title='reg_price — реестр расценок', x=40, y=550, w=390, tone='warm', fields=[
+        ('row_id', 'INT', 'ПК'), ('nomenclature_ref', 'INT', 'ВК'), ('unit_price', 'NUM', ''),
+        ('curr_code', 'STR', ''), ('effective_date', 'STR', '')
+    ]),
+    'spec_product': dict(title='spec_product — состав изделия', x=540, y=140, w=410, tone='teal', fields=[
+        ('row_id', 'INT', 'ПК'), ('product_ref', 'INT', 'ВК'), ('spec_kind', 'STR', ''),
+        ('component_ref', 'INT', 'ВК'), ('qty', 'NUM', ''), ('measure_ref', 'INT', 'ВК'),
+        ('time_norm', 'NUM', '')
+    ]),
+    'dict_partner': dict(title='dict_partner — реестр контрагентов', x=40, y=790, w=390, tone='warm', fields=[
+        ('row_id', 'INT', 'ПК'), ('source_key', 'STR', ''), ('title', 'STR', ''),
+        ('tax_number', 'STR', ''), ('addr', 'STR', ''), ('tel', 'STR', ''),
+        ('partner_kind', 'STR', '')
+    ]),
+    'doc_customer_order': dict(title='doc_customer_order — заказы клиентов', x=540, y=440, w=410, tone='teal', fields=[
+        ('row_id', 'INT', 'ПК'), ('doc_no', 'STR', ''), ('doc_date', 'STR', ''),
+        ('executor_ref', 'INT', 'ВК'), ('customer_ref', 'INT', 'ВК'), ('doc_sum', 'NUM', '')
+    ]),
+    'doc_manufacture_order': dict(title='doc_manufacture_order — заказы в цех', x=540, y=710, w=410, tone='teal', fields=[
+        ('row_id', 'INT', 'ПК'), ('doc_no', 'STR', ''), ('start_date', 'STR', ''),
+        ('department', 'STR', ''), ('product_ref', 'INT', 'ВК'), ('qty', 'NUM', ''),
+        ('measure_ref', 'INT', 'ВК')
+    ]),
+    'doc_manufacture_material': dict(title='doc_manufacture_material — расход сырья', x=1040, y=140, w=420, tone='teal', fields=[
+        ('row_id', 'INT', 'ПК'), ('manufacture_order_ref', 'INT', 'ВК'), ('nomenclature_ref', 'INT', 'ВК'),
+        ('qty', 'NUM', ''), ('measure_ref', 'INT', 'ВК')
+    ]),
+    'doc_manufacture_operation': dict(title='doc_manufacture_operation — техоперации', x=1040, y=380, w=420, tone='teal', fields=[
+        ('row_id', 'INT', 'ПК'), ('manufacture_order_ref', 'INT', 'ВК'), ('operation_ref', 'INT', 'ВК'),
+        ('qty', 'NUM', ''), ('measure_ref', 'INT', 'ВК')
+    ]),
+    'doc_customer_order_line': dict(title='doc_customer_order_line — строки заказа', x=1040, y=620, w=420, tone='teal', fields=[
+        ('row_id', 'INT', 'ПК'), ('order_ref', 'INT', 'ВК'), ('nomenclature_ref', 'INT', 'ВК'),
+        ('qty', 'NUM', ''), ('unit_price', 'NUM', ''), ('discount_sum', 'NUM', ''),
+        ('line_sum', 'NUM', '')
+    ]),
 }
 
 HEADER_H = 42
 ROW_H = 26
 PAD = 8
-
-# Положение карточек в три колонки
-POS = {
-    'units':                       dict(x=40,   y=140, w=390, tone='warm'),
-    'items':                       dict(x=40,   y=290, w=390, tone='warm'),
-    'prices':                      dict(x=40,   y=550, w=390, tone='warm'),
-    'counterparties':              dict(x=40,   y=790, w=390, tone='warm'),
-    'spec':                        dict(x=540,  y=140, w=410, tone='teal'),
-    'customer_orders':             dict(x=540,  y=440, w=410, tone='teal'),
-    'production_orders':           dict(x=540,  y=710, w=410, tone='teal'),
-    'production_order_materials':  dict(x=1040, y=140, w=420, tone='teal'),
-    'production_order_operations': dict(x=1040, y=380, w=420, tone='teal'),
-    'customer_order_items':        dict(x=1040, y=620, w=420, tone='teal'),
-}
-
 
 def box_h(e):
     return HEADER_H + len(e['fields']) * ROW_H + PAD
@@ -67,38 +69,38 @@ def box_h(e):
 
 # (a, b, подпись, пунктир, точки маршрута, точка подписи)
 rels = [
-    ('units', 'items', '1:N', False,
+    ('dict_measure', 'dict_nomenclature', '1→N', False,
      [(235, 244), (235, 290)], (235, 267)),
-    ('units', 'spec', '1:N', False,
+    ('dict_measure', 'spec_product', '1→N', False,
      [(430, 190), (475, 190), (475, 165), (540, 165)], (452, 190)),
-    ('items', 'prices', '1:N', False,
+    ('dict_nomenclature', 'reg_price', '1→N', False,
      [(235, 498), (235, 550)], (235, 524)),
-    ('items', 'spec', '1:N (product_id)', False,
+    ('dict_nomenclature', 'spec_product', '1→N (product_ref)', False,
      [(430, 340), (490, 340), (490, 200), (540, 200)], (485, 340)),
-    ('items', 'spec', '1:N (component_id)', False,
+    ('dict_nomenclature', 'spec_product', '1→N (component_ref)', False,
      [(430, 372), (505, 372), (505, 232), (540, 232)], (485, 372)),
-    ('counterparties', 'customer_orders', '1:N', False,
+    ('dict_partner', 'doc_customer_order', '1→N', False,
      [(430, 900), (475, 900), (475, 520), (540, 520)], (452, 900)),
-    ('customer_orders', 'customer_order_items', '1:N', False,
+    ('doc_customer_order', 'doc_customer_order_line', '1→N', False,
      [(950, 545), (995, 545), (995, 790), (1040, 790)], (972, 545)),
-    ('items', 'customer_order_items', '1:N', False,
+    ('dict_nomenclature', 'doc_customer_order_line', '1→N', False,
      [(430, 470), (480, 470), (480, 1080), (1510, 1080), (1510, 790), (1460, 790)], (455, 470)),
-    ('items', 'production_orders', '1:N', False,
+    ('dict_nomenclature', 'doc_manufacture_order', '1→N', False,
      [(430, 410), (495, 410), (495, 995), (720, 995), (720, 944)], (462, 410)),
-    ('items', 'production_order_materials', '1:N', False,
+    ('dict_nomenclature', 'doc_manufacture_material', '1→N', False,
      [(430, 305), (475, 305), (475, 405), (985, 405), (985, 190), (1040, 190)], (452, 305)),
-    ('items', 'production_order_operations', '1:N', False,
+    ('dict_nomenclature', 'doc_manufacture_operation', '1→N', False,
      [(430, 480), (505, 480), (505, 680), (1005, 680), (1005, 470), (1040, 470)], (467, 480)),
-    ('production_orders', 'production_order_materials', '1:N', False,
+    ('doc_manufacture_order', 'doc_manufacture_material', '1→N', False,
      [(950, 760), (1010, 760), (1010, 240), (1040, 240)], (980, 760)),
-    ('production_orders', 'production_order_operations', '1:N', False,
+    ('doc_manufacture_order', 'doc_manufacture_operation', '1→N', False,
      [(950, 880), (1020, 880), (1020, 500), (1040, 500)], (985, 880)),
-    # Связи по единицам измерения (пунктир, янтарный)
-    ('units', 'production_orders', '1:N', True,
+    # Связи со справочником мер (пунктир, янтарный)
+    ('dict_measure', 'doc_manufacture_order', '1→N', True,
      [(40, 165), (14, 165), (14, 1060), (670, 1060), (670, 944)], (330, 1060)),
-    ('units', 'production_order_materials', '1:N', True,
+    ('dict_measure', 'doc_manufacture_material', '1→N', True,
      [(90, 140), (90, 128), (1120, 128), (1120, 140)], (620, 128)),
-    ('units', 'production_order_operations', '1:N', True,
+    ('dict_measure', 'doc_manufacture_operation', '1→N', True,
      [(120, 140), (120, 116), (1510, 116), (1510, 470), (1460, 470)], (920, 116)),
 ]
 
@@ -117,8 +119,8 @@ def build_svg():
     # Верхняя плашка
     svg.append('<rect x="30" y="24" width="1600" height="74" rx="12" fill="#14532d"/>')
     svg.append('<rect x="30" y="24" width="9" height="74" rx="4" fill="#f59e0b"/>')
-    svg.append('<text x="58" y="58" font-family="DejaVu Serif, Georgia, serif" font-size="24" font-weight="700" fill="#ffffff">ER-диаграмма ИС учёта заказов (3НФ)</text>')
-    svg.append('<text x="58" y="82" font-family="DejaVu Sans, Arial" font-size="12" fill="#d1fae5">КИМ 09.02.07-5-2027, вариант БУ, задание 1 · PK — первичный ключ, FK — внешний ключ, 1:N — связь «один ко многим»</text>')
+    svg.append('<text x="58" y="58" font-family="DejaVu Serif, Georgia, serif" font-size="24" font-weight="700" fill="#ffffff">Схема данных ИС заказов и производства (3НФ)</text>')
+    svg.append('<text x="58" y="82" font-family="DejaVu Sans, Arial" font-size="12" fill="#d1fae5">КИМ 09.02.07-5-2027 · вариант БУ · задание 1 · ПК — первичный ключ, ВК — внешний ключ, 1→N — связь «один ко многим»</text>')
 
     # Связи (под карточками)
     for a, b, label, dashed, pts, lab in rels:
@@ -138,8 +140,7 @@ def build_svg():
 
     # Карточки сущностей
     for key, e in entities.items():
-        p = POS[key]
-        x, y, w, tone = p['x'], p['y'], p['w'], p['tone']
+        x, y, w, tone = e['x'], e['y'], e['w'], e['tone']
         h = box_h(e)
         accent = '#b45309' if tone == 'warm' else '#0f766e'
         head_bg = '#fef3c7' if tone == 'warm' else '#ecfdf5'
@@ -157,8 +158,8 @@ def build_svg():
             svg.append('<text x="%d" y="%d" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="%s" fill="#1f2937">%s</text>' % (x + 16, fy + 17, '700' if k else '400', esc(name)))
             svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">%s</text>' % (x + 168, fy + 17, esc(typ)))
             if k:
-                badge_bg = '#fee2e2' if k == 'PK' else '#dcfce7'
-                badge_fg = '#991b1b' if k == 'PK' else '#166534'
+                badge_bg = '#fee2e2' if k == 'ПК' else '#dcfce7'
+                badge_fg = '#991b1b' if k == 'ПК' else '#166534'
                 bx = x + w - 40
                 svg.append('<rect x="%d" y="%d" width="32" height="16" rx="8" fill="%s"/>' % (bx, fy + 5, badge_bg))
                 svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="%s" text-anchor="middle">%s</text>' % (bx + 16, fy + 16.5, badge_fg, k))
@@ -168,12 +169,12 @@ def build_svg():
     lx, ly = 1040, 900
     svg.append('<rect x="%d" y="%d" width="420" height="96" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>' % (lx, ly))
     svg.append('<rect x="%d" y="%d" width="6" height="96" rx="3" fill="#0f766e"/>' % (lx, ly))
-    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="12" font-weight="700" fill="#134e4a">Обозначения</text>' % (lx + 18, ly + 26))
+    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="12" font-weight="700" fill="#134e4a">Условные обозначения</text>' % (lx + 18, ly + 26))
     svg.append('<rect x="%d" y="%d" width="32" height="16" rx="8" fill="#fee2e2"/>' % (lx + 18, ly + 38))
-    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="10.5" fill="#991b1b">PK — первичный ключ</text>' % (lx + 58, ly + 50))
+    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="10.5" fill="#991b1b">ПК — первичный ключ</text>' % (lx + 58, ly + 50))
     svg.append('<rect x="%d" y="%d" width="32" height="16" rx="8" fill="#dcfce7"/>' % (lx + 226, ly + 38))
-    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="10.5" fill="#166534">FK — внешний ключ</text>' % (lx + 266, ly + 50))
-    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">Серые пунктирные линии — связи по единицам измерения.</text>' % (lx + 18, ly + 80))
+    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="10.5" fill="#166534">ВК — внешний ключ</text>' % (lx + 266, ly + 50))
+    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">Пунктирные линии — ссылки на справочник мер.</text>' % (lx + 18, ly + 80))
     svg.append('</svg>')
     return svg
 
