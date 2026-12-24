@@ -149,9 +149,7 @@ const server = http.createServer(async (req, res) => {
             }
             const correct = order.length === CAPTCHA_ORDER.length && order.every((v, i) => v === CAPTCHA_ORDER[i]);
             if (!correct) {
-                const r = registerFailure(user);
-                if (r.blocked) return json(res, 403, { ok: false, blocked: true, message: 'Вы заблокированы. Обратитесь к администратору' });
-                return json(res, 400, { ok: false, message: 'Пазл собран неверно. Осталось попыток: ' + (MAX_ATTEMPTS - r.attempts) });
+                return json(res, 400, { ok: false, message: 'Пазл собран неверно. Поменяйте фрагменты местами и повторите проверку.' });
             }
             const token = crypto.randomUUID();
             captchaTokens.set(token, { login, expires: Date.now() + 5 * 60 * 1000 });
@@ -178,8 +176,10 @@ const server = http.createServer(async (req, res) => {
                 return json(res, 403, { ok: false, blocked: true, message: 'Вы заблокированы. Обратитесь к администратору' });
             }
             if (!verifyPassword(password, user.password_hash)) {
-                const r = registerFailure(user);
-                if (r.blocked) return json(res, 403, { ok: false, blocked: true, message: 'Вы заблокированы. Обратитесь к администратору' });
+                if (user.role !== 'admin') {
+                    const r = registerFailure(user);
+                    if (r.blocked) return json(res, 403, { ok: false, blocked: true, message: 'Вы заблокированы. Обратитесь к администратору' });
+                }
                 return json(res, 401, { ok: false, message: 'Вы ввели неверный логин или пароль. Пожалуйста проверьте ещё раз введенные данные' });
             }
             db.prepare('UPDATE users SET failed_attempts = 0 WHERE id = ?').run(user.id);
