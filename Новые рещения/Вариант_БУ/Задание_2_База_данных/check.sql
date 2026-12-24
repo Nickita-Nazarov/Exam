@@ -10,16 +10,16 @@ union all select 'doc_manufacture_order', count(*) from doc_manufacture_order
 union all select 'doc_manufacture_material', count(*) from doc_manufacture_material
 union all select 'doc_manufacture_operation', count(*) from doc_manufacture_operation;
 
--- Контрагенты, импортированные из JSON
+-- Контрагенты, загруженные из Заказчики.json
 select source_key, title, tax_number, addr, tel, partner_kind
 from dict_partner
 where source_key like '000%'
 order by source_key;
 
--- Спецификация изделия
-select ps.spec_kind, i.title as component, ps.qty, u.title as unit, ps.time_norm, p.unit_price
-from spec_product ps
-join dict_nomenclature i on i.row_id = ps.component_ref
-join dict_measure u on u.row_id = ps.measure_ref
-join reg_price p on p.nomenclature_ref = ps.component_ref
-order by ps.spec_kind, ps.row_id;
+-- Состав изделия
+select sp.spec_kind, nom.title as component, sp.qty, u.title as unit, sp.time_norm, pr.unit_price
+from spec_product sp
+join dict_nomenclature nom on nom.id_dict_nomenclature = sp.component_id
+join dict_measure u on u.id_dict_measure = sp.unit_id
+join reg_price pr on pr.item_id = sp.component_id
+order by sp.spec_kind, sp.id_spec_product;

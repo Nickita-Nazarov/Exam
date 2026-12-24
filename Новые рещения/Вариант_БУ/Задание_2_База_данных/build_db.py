@@ -29,7 +29,7 @@ for t in ["dict_measure", "dict_nomenclature", "dict_partner", "reg_price", "spe
     n = con.execute("SELECT COUNT(*) FROM %s" % t).fetchone()[0]
     print("  %-28s %d" % (t, n))
 print('\nЗаказчики:')
-for row in con.execute("SELECT source_key, title, partner_kind FROM dict_partner ORDER BY row_id"):
+for row in con.execute("SELECT source_key, title, partner_kind FROM dict_partner ORDER BY id_dict_partner"):
     print("  ", row)
 con.close()
 print('\nБД создана:', DB)
