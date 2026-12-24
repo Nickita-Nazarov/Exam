@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>ER-диаграмма — КИМ 09.02.07-5-2027</title>
+<style>
+@page {{ size: A3 landscape; margin: 8mm; }}
+body {{ margin: 0; background: #faf6ee; }}
+svg {{ width: 100%; height: auto; display: block; }}
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1160" viewBox="0 0 1660 1160">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.8" fill="#d6d3c9"/></pattern></defs>
+<rect width="1660" height="1160" fill="#faf6ee"/>
+<rect width="1660" height="1160" fill="url(#dots)"/>
+<rect x="30" y="24" width="1600" height="74" rx="12" fill="#14532d"/>
+<rect x="30" y="24" width="9" height="74" rx="4" fill="#f59e0b"/>
+<text x="58" y="58" font-family="DejaVu Serif, Georgia, serif" font-size="24" font-weight="700" fill="#ffffff">ER-диаграмма ИС учёта заказов (3НФ)</text>
+<text x="58" y="82" font-family="DejaVu Sans, Arial" font-size="12" fill="#d1fae5">КИМ 09.02.07-5-2027, вариант БУ, задание 1 · PK — первичный ключ, FK — внешний ключ, 1:N — связь «один ко многим»</text>
+<path d="M 235 244 L 235 290" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="235" cy="244" r="3.6" fill="#0f766e"/>
+<circle cx="235" cy="290" r="3.6" fill="#0f766e"/>
+<rect x="222.0" y="255.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="235.0" y="267.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 430 190 L 475 190 L 475 165 L 540 165" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="430" cy="190" r="3.6" fill="#0f766e"/>
+<circle cx="540" cy="165" r="3.6" fill="#0f766e"/>
+<rect x="439.0" y="178.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="452.0" y="190.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 235 498 L 235 550" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="235" cy="498" r="3.6" fill="#0f766e"/>
+<circle cx="235" cy="550" r="3.6" fill="#0f766e"/>
+<rect x="222.0" y="512.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="235.0" y="524.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 430 340 L 490 340 L 490 200 L 540 200" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="430" cy="340" r="3.6" fill="#0f766e"/>
+<circle cx="540" cy="200" r="3.6" fill="#0f766e"/>
+<rect x="433.0" y="328.0" width="104" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="485.0" y="340.0" font-family="DejaVu Sans, Arial" font-size="8.8" font-weight="700" fill="#92400e" text-anchor="middle">1:N (product_id)</text>
+<path d="M 430 372 L 505 372 L 505 232 L 540 232" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="430" cy="372" r="3.6" fill="#0f766e"/>
+<circle cx="540" cy="232" r="3.6" fill="#0f766e"/>
+<rect x="427.0" y="360.0" width="116" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="485.0" y="372.0" font-family="DejaVu Sans, Arial" font-size="8.8" font-weight="700" fill="#92400e" text-anchor="middle">1:N (component_id)</text>
+<path d="M 430 900 L 475 900 L 475 520 L 540 520" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="430" cy="900" r="3.6" fill="#0f766e"/>
+<circle cx="540" cy="520" r="3.6" fill="#0f766e"/>
+<rect x="439.0" y="888.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="452.0" y="900.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 950 545 L 995 545 L 995 790 L 1040 790" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="950" cy="545" r="3.6" fill="#0f766e"/>
+<circle cx="1040" cy="790" r="3.6" fill="#0f766e"/>
+<rect x="959.0" y="533.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="972.0" y="545.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 430 470 L 480 470 L 480 1080 L 1510 1080 L 1510 790 L 1460 790" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="430" cy="470" r="3.6" fill="#0f766e"/>
+<circle cx="1460" cy="790" r="3.6" fill="#0f766e"/>
+<rect x="442.0" y="458.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="455.0" y="470.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 430 410 L 495 410 L 495 995 L 720 995 L 720 944" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="430" cy="410" r="3.6" fill="#0f766e"/>
+<circle cx="720" cy="944" r="3.6" fill="#0f766e"/>
+<rect x="449.0" y="398.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="462.0" y="410.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 430 305 L 475 305 L 475 405 L 985 405 L 985 190 L 1040 190" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="430" cy="305" r="3.6" fill="#0f766e"/>
+<circle cx="1040" cy="190" r="3.6" fill="#0f766e"/>
+<rect x="439.0" y="293.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="452.0" y="305.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 430 480 L 505 480 L 505 680 L 1005 680 L 1005 470 L 1040 470" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="430" cy="480" r="3.6" fill="#0f766e"/>
+<circle cx="1040" cy="470" r="3.6" fill="#0f766e"/>
+<rect x="454.0" y="468.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="467.0" y="480.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 950 760 L 1010 760 L 1010 240 L 1040 240" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="950" cy="760" r="3.6" fill="#0f766e"/>
+<circle cx="1040" cy="240" r="3.6" fill="#0f766e"/>
+<rect x="967.0" y="748.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="980.0" y="760.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 950 880 L 1020 880 L 1020 500 L 1040 500" fill="none" stroke="#0f766e" stroke-width="2.0"/>
+<circle cx="950" cy="880" r="3.6" fill="#0f766e"/>
+<circle cx="1040" cy="500" r="3.6" fill="#0f766e"/>
+<rect x="972.0" y="868.0" width="26" height="17" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="985.0" y="880.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">1:N</text>
+<path d="M 40 165 L 14 165 L 14 1060 L 670 1060 L 670 944" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="6,4"/>
+<circle cx="40" cy="165" r="3.6" fill="#b45309"/>
+<circle cx="670" cy="944" r="3.6" fill="#b45309"/>
+<rect x="317.0" y="1048.0" width="26" height="17" rx="8" fill="#faf6ee" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="330.0" y="1060.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#78716c" text-anchor="middle">1:N</text>
+<path d="M 90 140 L 90 128 L 1120 128 L 1120 140" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="6,4"/>
+<circle cx="90" cy="140" r="3.6" fill="#b45309"/>
+<circle cx="1120" cy="140" r="3.6" fill="#b45309"/>
+<rect x="607.0" y="116.0" width="26" height="17" rx="8" fill="#faf6ee" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="620.0" y="128.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#78716c" text-anchor="middle">1:N</text>
+<path d="M 120 140 L 120 116 L 1510 116 L 1510 470 L 1460 470" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="6,4"/>
+<circle cx="120" cy="140" r="3.6" fill="#b45309"/>
+<circle cx="1460" cy="470" r="3.6" fill="#b45309"/>
+<rect x="907.0" y="104.0" width="26" height="17" rx="8" fill="#faf6ee" stroke="#d6d3d1" stroke-width="0.8"/>
+<text x="920.0" y="116.0" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="700" fill="#78716c" text-anchor="middle">1:N</text>
+<g>
+<rect x="40" y="140" width="390" height="102" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+<path d="M 40 140 h 390 a 10 10 0 0 1 10 10 v 32 h -390 z" fill="#fef3c7"/>
+<rect x="40" y="140" width="6" height="102" rx="3" fill="#b45309"/>
+<text x="56" y="166" font-family="DejaVu Sans, Arial" font-size="12.5" font-weight="700" fill="#92400e">units — единицы измерения</text>
+<line x1="46" y1="182" x2="430" y2="182" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="199" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">id</text>
+<text x="208" y="199" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="390" y="187" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="406" y="198" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PK</text>
+<rect x="46" y="208" width="384" height="26" fill="#f8faf9"/>
+<text x="56" y="225" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">name</text>
+<text x="208" y="225" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+</g>
+<g>
+<rect x="40" y="290" width="390" height="206" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+<path d="M 40 290 h 390 a 10 10 0 0 1 10 10 v 32 h -390 z" fill="#fef3c7"/>
+<rect x="40" y="290" width="6" height="206" rx="3" fill="#b45309"/>
+<text x="56" y="316" font-family="DejaVu Sans, Arial" font-size="12.5" font-weight="700" fill="#92400e">items — номенклатура</text>
+<line x1="46" y1="332" x2="430" y2="332" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="349" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">id</text>
+<text x="208" y="349" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="390" y="337" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="406" y="348" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PK</text>
+<rect x="46" y="358" width="384" height="26" fill="#f8faf9"/>
+<text x="56" y="375" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">code</text>
+<text x="208" y="375" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<text x="56" y="401" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">name</text>
+<text x="208" y="401" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<rect x="46" y="410" width="384" height="26" fill="#f8faf9"/>
+<text x="56" y="427" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">item_type</text>
+<text x="208" y="427" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<text x="56" y="453" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">unit_id</text>
+<text x="208" y="453" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="390" y="441" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="406" y="452" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<rect x="46" y="462" width="384" height="26" fill="#f8faf9"/>
+<text x="56" y="479" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">production_code</text>
+<text x="208" y="479" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+</g>
+<g>
+<rect x="40" y="550" width="390" height="180" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+<path d="M 40 550 h 390 a 10 10 0 0 1 10 10 v 32 h -390 z" fill="#fef3c7"/>
+<rect x="40" y="550" width="6" height="180" rx="3" fill="#b45309"/>
+<text x="56" y="576" font-family="DejaVu Sans, Arial" font-size="12.5" font-weight="700" fill="#92400e">prices — цены</text>
+<line x1="46" y1="592" x2="430" y2="592" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="609" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">id</text>
+<text x="208" y="609" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="390" y="597" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="406" y="608" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PK</text>
+<rect x="46" y="618" width="384" height="26" fill="#f8faf9"/>
+<text x="56" y="635" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">item_id</text>
+<text x="208" y="635" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="390" y="623" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="406" y="634" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<text x="56" y="661" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">price</text>
+<text x="208" y="661" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+<rect x="46" y="670" width="384" height="26" fill="#f8faf9"/>
+<text x="56" y="687" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">currency</text>
+<text x="208" y="687" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<text x="56" y="713" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">valid_from</text>
+<text x="208" y="713" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+</g>
+<g>
+<rect x="540" y="140" width="410" height="232" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M 540 140 h 410 a 10 10 0 0 1 10 10 v 32 h -410 z" fill="#ecfdf5"/>
+<rect x="540" y="140" width="6" height="232" rx="3" fill="#0f766e"/>
+<text x="556" y="166" font-family="DejaVu Sans, Arial" font-size="12.5" font-weight="700" fill="#134e4a">product_specifications — спецификация</text>
+<line x1="546" y1="182" x2="950" y2="182" stroke="#e2e8f0" stroke-width="1"/>
+<text x="556" y="199" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">id</text>
+<text x="708" y="199" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="910" y="187" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="926" y="198" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PK</text>
+<rect x="546" y="208" width="404" height="26" fill="#f8faf9"/>
+<text x="556" y="225" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">product_id</text>
+<text x="708" y="225" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="910" y="213" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="926" y="224" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<text x="556" y="251" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">line_type</text>
+<text x="708" y="251" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<rect x="546" y="260" width="404" height="26" fill="#f8faf9"/>
+<text x="556" y="277" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">component_id</text>
+<text x="708" y="277" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="910" y="265" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="926" y="276" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<text x="556" y="303" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">quantity</text>
+<text x="708" y="303" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+<rect x="546" y="312" width="404" height="26" fill="#f8faf9"/>
+<text x="556" y="329" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">unit_id</text>
+<text x="708" y="329" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="910" y="317" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="926" y="328" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<text x="556" y="355" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">norm_time</text>
+<text x="708" y="355" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+</g>
+<g>
+<rect x="40" y="790" width="390" height="232" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+<path d="M 40 790 h 390 a 10 10 0 0 1 10 10 v 32 h -390 z" fill="#fef3c7"/>
+<rect x="40" y="790" width="6" height="232" rx="3" fill="#b45309"/>
+<text x="56" y="816" font-family="DejaVu Sans, Arial" font-size="12.5" font-weight="700" fill="#92400e">counterparties — контрагенты</text>
+<line x1="46" y1="832" x2="430" y2="832" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="849" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">id</text>
+<text x="208" y="849" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="390" y="837" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="406" y="848" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PK</text>
+<rect x="46" y="858" width="384" height="26" fill="#f8faf9"/>
+<text x="56" y="875" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">external_id</text>
+<text x="208" y="875" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<text x="56" y="901" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">name</text>
+<text x="208" y="901" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<rect x="46" y="910" width="384" height="26" fill="#f8faf9"/>
+<text x="56" y="927" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">inn</text>
+<text x="208" y="927" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<text x="56" y="953" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">address</text>
+<text x="208" y="953" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<rect x="46" y="962" width="384" height="26" fill="#f8faf9"/>
+<text x="56" y="979" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">phone</text>
+<text x="208" y="979" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<text x="56" y="1005" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">type</text>
+<text x="208" y="1005" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+</g>
+<g>
+<rect x="540" y="440" width="410" height="206" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M 540 440 h 410 a 10 10 0 0 1 10 10 v 32 h -410 z" fill="#ecfdf5"/>
+<rect x="540" y="440" width="6" height="206" rx="3" fill="#0f766e"/>
+<text x="556" y="466" font-family="DejaVu Sans, Arial" font-size="12.5" font-weight="700" fill="#134e4a">customer_orders — заказы покупателей</text>
+<line x1="546" y1="482" x2="950" y2="482" stroke="#e2e8f0" stroke-width="1"/>
+<text x="556" y="499" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">id</text>
+<text x="708" y="499" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="910" y="487" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="926" y="498" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PK</text>
+<rect x="546" y="508" width="404" height="26" fill="#f8faf9"/>
+<text x="556" y="525" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">number</text>
+<text x="708" y="525" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<text x="556" y="551" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">order_date</text>
+<text x="708" y="551" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<rect x="546" y="560" width="404" height="26" fill="#f8faf9"/>
+<text x="556" y="577" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">executor_id</text>
+<text x="708" y="577" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="910" y="565" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="926" y="576" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<text x="556" y="603" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">customer_id</text>
+<text x="708" y="603" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="910" y="591" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="926" y="602" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<rect x="546" y="612" width="404" height="26" fill="#f8faf9"/>
+<text x="556" y="629" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">total_amount</text>
+<text x="708" y="629" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+</g>
+<g>
+<rect x="540" y="710" width="410" height="232" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M 540 710 h 410 a 10 10 0 0 1 10 10 v 32 h -410 z" fill="#ecfdf5"/>
+<rect x="540" y="710" width="6" height="232" rx="3" fill="#0f766e"/>
+<text x="556" y="736" font-family="DejaVu Sans, Arial" font-size="12.5" font-weight="700" fill="#134e4a">production_orders — заказы на производство</text>
+<line x1="546" y1="752" x2="950" y2="752" stroke="#e2e8f0" stroke-width="1"/>
+<text x="556" y="769" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">id</text>
+<text x="708" y="769" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="910" y="757" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="926" y="768" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PK</text>
+<rect x="546" y="778" width="404" height="26" fill="#f8faf9"/>
+<text x="556" y="795" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">number</text>
+<text x="708" y="795" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<text x="556" y="821" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">launch_date</text>
+<text x="708" y="821" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<rect x="546" y="830" width="404" height="26" fill="#f8faf9"/>
+<text x="556" y="847" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">division</text>
+<text x="708" y="847" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">TEXT</text>
+<text x="556" y="873" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">product_id</text>
+<text x="708" y="873" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="910" y="861" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="926" y="872" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<rect x="546" y="882" width="404" height="26" fill="#f8faf9"/>
+<text x="556" y="899" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">quantity</text>
+<text x="708" y="899" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+<text x="556" y="925" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">unit_id</text>
+<text x="708" y="925" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="910" y="913" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="926" y="924" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+</g>
+<g>
+<rect x="1040" y="140" width="420" height="180" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M 1040 140 h 420 a 10 10 0 0 1 10 10 v 32 h -420 z" fill="#ecfdf5"/>
+<rect x="1040" y="140" width="6" height="180" rx="3" fill="#0f766e"/>
+<text x="1056" y="166" font-family="DejaVu Sans, Arial" font-size="12.5" font-weight="700" fill="#134e4a">production_order_materials — потребность в материалах</text>
+<line x1="1046" y1="182" x2="1460" y2="182" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1056" y="199" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">id</text>
+<text x="1208" y="199" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="187" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="1436" y="198" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PK</text>
+<rect x="1046" y="208" width="414" height="26" fill="#f8faf9"/>
+<text x="1056" y="225" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">production_order_id</text>
+<text x="1208" y="225" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="213" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="1436" y="224" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<text x="1056" y="251" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">item_id</text>
+<text x="1208" y="251" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="239" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="1436" y="250" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<rect x="1046" y="260" width="414" height="26" fill="#f8faf9"/>
+<text x="1056" y="277" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">quantity</text>
+<text x="1208" y="277" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+<text x="1056" y="303" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">unit_id</text>
+<text x="1208" y="303" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="291" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="1436" y="302" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+</g>
+<g>
+<rect x="1040" y="380" width="420" height="180" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M 1040 380 h 420 a 10 10 0 0 1 10 10 v 32 h -420 z" fill="#ecfdf5"/>
+<rect x="1040" y="380" width="6" height="180" rx="3" fill="#0f766e"/>
+<text x="1056" y="406" font-family="DejaVu Sans, Arial" font-size="12.5" font-weight="700" fill="#134e4a">production_order_operations — операции</text>
+<line x1="1046" y1="422" x2="1460" y2="422" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1056" y="439" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">id</text>
+<text x="1208" y="439" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="427" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="1436" y="438" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PK</text>
+<rect x="1046" y="448" width="414" height="26" fill="#f8faf9"/>
+<text x="1056" y="465" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">production_order_id</text>
+<text x="1208" y="465" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="453" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="1436" y="464" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<text x="1056" y="491" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">operation_id</text>
+<text x="1208" y="491" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="479" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="1436" y="490" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<rect x="1046" y="500" width="414" height="26" fill="#f8faf9"/>
+<text x="1056" y="517" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">quantity</text>
+<text x="1208" y="517" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+<text x="1056" y="543" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">unit_id</text>
+<text x="1208" y="543" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="531" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="1436" y="542" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+</g>
+<g>
+<rect x="1040" y="620" width="420" height="232" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<path d="M 1040 620 h 420 a 10 10 0 0 1 10 10 v 32 h -420 z" fill="#ecfdf5"/>
+<rect x="1040" y="620" width="6" height="232" rx="3" fill="#0f766e"/>
+<text x="1056" y="646" font-family="DejaVu Sans, Arial" font-size="12.5" font-weight="700" fill="#134e4a">customer_order_items — позиции заказа</text>
+<line x1="1046" y1="662" x2="1460" y2="662" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1056" y="679" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">id</text>
+<text x="1208" y="679" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="667" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="1436" y="678" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PK</text>
+<rect x="1046" y="688" width="414" height="26" fill="#f8faf9"/>
+<text x="1056" y="705" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">order_id</text>
+<text x="1208" y="705" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="693" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="1436" y="704" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<text x="1056" y="731" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1f2937">item_id</text>
+<text x="1208" y="731" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">INTEGER</text>
+<rect x="1420" y="719" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="1436" y="730" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">FK</text>
+<rect x="1046" y="740" width="414" height="26" fill="#f8faf9"/>
+<text x="1056" y="757" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">quantity</text>
+<text x="1208" y="757" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+<text x="1056" y="783" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">price</text>
+<text x="1208" y="783" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+<rect x="1046" y="792" width="414" height="26" fill="#f8faf9"/>
+<text x="1056" y="809" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">discount</text>
+<text x="1208" y="809" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+<text x="1056" y="835" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="11.5" font-weight="400" fill="#1f2937">amount</text>
+<text x="1208" y="835" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">REAL</text>
+</g>
+<rect x="1040" y="900" width="420" height="96" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<rect x="1040" y="900" width="6" height="96" rx="3" fill="#0f766e"/>
+<text x="1058" y="926" font-family="DejaVu Sans, Arial" font-size="12" font-weight="700" fill="#134e4a">Обозначения</text>
+<rect x="1058" y="938" width="32" height="16" rx="8" fill="#fee2e2"/>
+<text x="1098" y="950" font-family="DejaVu Sans, Arial" font-size="10.5" fill="#991b1b">PK — первичный ключ</text>
+<rect x="1266" y="938" width="32" height="16" rx="8" fill="#dcfce7"/>
+<text x="1306" y="950" font-family="DejaVu Sans, Arial" font-size="10.5" fill="#166534">FK — внешний ключ</text>
+<text x="1058" y="980" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">Серые пунктирные линии — связи по единицам измерения.</text>
+</svg>
+</body></html>
