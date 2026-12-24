@@ -5,11 +5,6 @@ import os
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, 'ER-диаграмма.html')
 
-TITLE = 'Схема данных ИС заказов и производства (3НФ)'
-SUBTITLE = 'КИМ 09.02.07-5-2027 · вариант БУ · задание 1 · PK — первичный ключ, FK — внешний ключ, 1:N — связь «один ко многим»'
-LEGEND = ('Условные обозначения', 'PK — первичный ключ', 'FK — внешний ключ',
-          'Пунктирные линии — ссылки на справочник мер.')
-
 W, H = 1660, 1160
 DY = 0
 
@@ -116,12 +111,6 @@ def build_svg():
                '<circle cx="2" cy="2" r="0.8" fill="#d6d3c9"/></pattern></defs>')
     svg.append('<rect width="%d" height="%d" fill="#faf6ee"/>' % (W, H))
     svg.append('<rect width="%d" height="%d" fill="url(#dots)"/>' % (W, H))
-    # Верхняя плашка
-    svg.append('<rect x="30" y="24" width="1600" height="74" rx="12" fill="#14532d"/>')
-    svg.append('<rect x="30" y="24" width="9" height="74" rx="4" fill="#f59e0b"/>')
-    svg.append('<text x="58" y="58" font-family="DejaVu Serif, Georgia, serif" font-size="24" font-weight="700" fill="#ffffff">Схема данных ИС заказов и производства (3НФ)</text>')
-    svg.append('<text x="58" y="82" font-family="DejaVu Sans, Arial" font-size="12" fill="#d1fae5">КИМ 09.02.07-5-2027 · вариант БУ · задание 1 · PK — первичный ключ, FK — внешний ключ, 1:N — связь «один ко многим»</text>')
-
     # Связи (под карточками)
     for a, b, label, dashed, pts, lab in rels:
         d = 'M ' + ' L '.join('%d %d' % (x, y) for x, y in pts)
@@ -165,16 +154,6 @@ def build_svg():
                 svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="9" font-weight="700" fill="%s" text-anchor="middle">%s</text>' % (bx + 16, fy + 16.5, badge_fg, k))
         svg.append('</g>')
 
-    # Легенда
-    lx, ly = 1040, 900
-    svg.append('<rect x="%d" y="%d" width="420" height="96" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>' % (lx, ly))
-    svg.append('<rect x="%d" y="%d" width="6" height="96" rx="3" fill="#0f766e"/>' % (lx, ly))
-    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="12" font-weight="700" fill="#134e4a">Условные обозначения</text>' % (lx + 18, ly + 26))
-    svg.append('<rect x="%d" y="%d" width="32" height="16" rx="8" fill="#fee2e2"/>' % (lx + 18, ly + 38))
-    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="10.5" fill="#991b1b">PK — первичный ключ</text>' % (lx + 58, ly + 50))
-    svg.append('<rect x="%d" y="%d" width="32" height="16" rx="8" fill="#dcfce7"/>' % (lx + 226, ly + 38))
-    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="10.5" fill="#166534">FK — внешний ключ</text>' % (lx + 266, ly + 50))
-    svg.append('<text x="%d" y="%d" font-family="DejaVu Sans, Arial" font-size="10" fill="#64748b">Пунктирные линии — ссылки на справочник мер.</text>' % (lx + 18, ly + 80))
     svg.append('</svg>')
     return svg
 
