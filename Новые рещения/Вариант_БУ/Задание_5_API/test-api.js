@@ -2,7 +2,7 @@
 // Запуск: node test-api.js
 'use strict';
 
-const BASE = process.env.BASE_URL || 'http://localhost:3005';
+const BASE = process.env.BASE_URL || 'http://localhost:3185';
 let passed = 0;
 let failed = 0;
 

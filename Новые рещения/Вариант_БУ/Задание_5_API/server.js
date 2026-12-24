@@ -1,5 +1,5 @@
 // Задание 5. API для получения заметок с обработкой данных.
-// Запуск: node server.js  (по умолчанию http://localhost:3005)
+// Запуск: node server.js  (по умолчанию http://localhost:3185)
 'use strict';
 
 const http = require('http');
@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
 
-const PORT = Number(process.env.PORT || 3005);
+const PORT = Number(process.env.PORT || 3185);
 const ROOT = __dirname;
 const DB_PATH = path.join(ROOT, 'api.db');
 
@@ -30,15 +30,15 @@ CREATE TABLE IF NOT EXISTS notes (
 function seed() {
     const count = db.prepare('SELECT COUNT(*) AS c FROM users').get().c;
     if (count > 0) return;
-    const users = ['user25', 'user01', 'user07'];
+    const users = ['user25', 'analitik', 'inzhener'];
     const insUser = db.prepare('INSERT INTO users (login) VALUES (?)');
     users.forEach((u) => insUser.run(u));
     const notes = [
         ['Конференция ИТ', 'Обсуждение вопросов интеграции информационных систем и импортозамещения ПО.', 1, '2027-03-15'],
-        ['Планирование спринта', 'Согласовать задачи на следующую итерацию и распределить роли в команде.', 2, '2027-03-18'],
-        ['Ревью кода', 'Проверить качество кода модуля авторизации и соответствие требованиям ТЗ.', 1, '2027-03-21'],
-        ['Подготовка документации', 'Описать методы API, параметры и примеры запросов/ответов.', 3, '2027-03-25'],
-        ['Тестирование API', 'Разработать коллекцию запросов и проверить статусы 200, 400, 500.', 2, '2027-03-28'],
+        ['Инвентаризация склада', 'Сверить остатки материалов со спецификацией и зафиксировать расхождения.', 2, '2027-04-02'],
+        ['Проверка расценок', 'Актуализировать цены на комплектующие перед запуском нового заказа.', 1, '2027-04-09'],
+        ['Согласование упаковки', 'Уточнить требования к маркировке готовой продукции для отгрузки.', 3, '2027-04-14'],
+        ['Отчёт по смене', 'Зафиксировать выполненные технологические операции и время их выполнения.', 2, '2027-04-21'],
     ];
     const insNote = db.prepare('INSERT INTO notes (title, content, id_user, created_at) VALUES (?, ?, ?, ?)');
     notes.forEach((n) => insNote.run(...n));

@@ -49,9 +49,9 @@ function ensureUser(login, password, role) {
             .run(login, hashPassword(password), role);
     }
 }
-ensureUser('admin', 'admin123', 'admin');
-ensureUser('user', 'user123', 'user');
-ensureUser('operator', 'operator123', 'user');
+ensureUser('glavny', 'gL-7291', 'admin');
+ensureUser('klient', 'kL-3846', 'user');
+ensureUser('smena', 'sM-5162', 'user');
 
 const sessions = new Map();      // sid -> {userId, expires}
 const captchaTokens = new Map(); // token -> {login, expires}
@@ -279,5 +279,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
     console.log('Приложение запущено: http://localhost:' + PORT);
-    console.log('Администратор: admin / admin123; пользователь: user / user123');
+    console.log('Администратор: glavny / gL-7291; пользователь: klient / kL-3846');
 });
