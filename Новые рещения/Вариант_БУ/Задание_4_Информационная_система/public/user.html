@@ -7,19 +7,31 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="page">
-    <div class="card">
-      <div class="brand">
-        <div class="logo">ИС</div>
-        <div>
-          <h1>Личный кабинет</h1>
-          <p class="subtitle">Информационная система учёта заказов</p>
-        </div>
+  <div class="shell">
+    <aside class="rail">
+      <div class="rail-mark">ИС / 04</div>
+      <div class="rail-body">
+        <div class="rail-kicker">Контур доступа</div>
+        <h1>Личный кабинет</h1>
+        <p class="rail-text">Информационная система учёта заказов</p>
       </div>
-      <p id="welcome" style="font-size:15px;line-height:1.7;color:#67e8f9;background:#0b1524;border:1px solid #22d3ee;border-radius:12px;padding:14px 16px">Загрузка данных пользователя…</p>
-      <p style="font-size:11px;color:#94a3b8;line-height:1.6">Вы вошли как пользователь системы. Доступ к управлению учётными записями имеет только администратор.</p>
-      <p style="margin-top:24px;padding-top:16px;border-top:1px solid #1e3a5f"><a href="#" id="logout" class="link">Выйти из системы</a></p>
-    </div>
+      <div class="rail-foot">
+        <span>Доступ подтверждён</span>
+        <span>Профиль сеанса</span>
+      </div>
+    </aside>
+
+    <main class="workarea">
+      <section class="sheet user-sheet">
+        <div class="sheet-head">
+          <span class="eyebrow">Сеанс пользователя</span>
+          <h2>Добро пожаловать</h2>
+        </div>
+        <p id="welcome" class="welcome">Загрузка данных пользователя…</p>
+        <p class="note">Вы вошли как пользователь системы. Доступ к управлению учётными записями имеет только администратор.</p>
+        <p class="logout-line"><a href="#" id="logout" class="link">Выйти из системы</a></p>
+      </section>
+    </main>
   </div>
   <script>
     async function load() {
